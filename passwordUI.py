@@ -1,0 +1,28 @@
+import tkinter as tk
+# Authors: Khalid, Sergio, Eric
+# Password Generator Main UI Class
+
+# If you're having import issues/trouble opening up the GUI go to terminal and type 'pip3 install tk'
+# then try again, if it still doesn't work search up how to import/access tkinter on your pc
+
+# Created the main window and set its title to 'PassGen'
+root = tk.Tk()
+root.title('PASS GEN')
+
+# Set the dimensions (width/height) of the GUI window
+width = 550
+height = 350
+root.geometry(f"{width}x{height}")
+
+# Set the background color to black
+root.configure(bg='black')
+
+# Defined a custom font 
+custom_font = ("Super Brigade Chrome", 45)
+
+# Create a label for the header with the text 'PassGen', and customized the font
+label = tk.Label(root, text='P a s s  G E N', font=custom_font, fg='#008000', bg='black')
+label.pack(pady=20)  # Add padding to the label
+
+# Start the GUI main event loop to display the window and handle events
+root.mainloop()
