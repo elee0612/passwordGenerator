@@ -17,12 +17,16 @@ root.geometry(f"{width}x{height}")
 # Set the background color to black
 root.configure(bg='black')
 
-# Defined a custom font 
+# Define a custom font
 custom_font = ("Super Brigade Chrome", 45)
 
-# Create a label for the header with the text 'PassGen', and customized the font
+# Create a label for the header with the text 'PassGen' and customize the font
 label = tk.Label(root, text='P a s s  G E N', font=custom_font, fg='#008000', bg='black')
 label.pack(pady=20)  # Add padding to the label
+
+# Create a text field to display the generated password
+text_field = tk.Text(root, height=1, width=30)
+text_field.pack()
 
 # Start the GUI main event loop to display the window and handle events
 root.mainloop()
