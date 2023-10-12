@@ -26,7 +26,7 @@ label.pack(pady=20)  # Add padding to the label
 
 # Create a text field to display the generated password
 text_field = tk.Text(root, height=1, width=30)
-text_field.pack()
+text_field.place(x = 150, y = 250)
 
 # Start the GUI main event loop to display the window and handle events
 root.mainloop()
