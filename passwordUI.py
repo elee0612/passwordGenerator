@@ -35,11 +35,11 @@ text_field = tk.Text(root, height = 1, width = 30)
 text_field.place(x = 160, y = 180)
 
 # Function to generate and display a random password
-def generate_password():
+def generate_password(): # Check if the "Length (10-30)" toggle is on
     if password_length_var.get() == 1:
         password_length = rand.randint(10, 30)  # Generate a random length between 10 and 30
     else:
-        password_length = 10
+        password_length = 10 # Generate a random password of only length 10
     
     if memorable_var.get() == 1:  # Check if the "Memorable" toggle is on
         with open("common-7-letter-words.txt", "r") as file:
