@@ -36,7 +36,11 @@ text_field.place(x = 160, y = 180)
 
 # Function to generate and display a random password
 def generate_password():
-    password_length = rand.randint(10, 30)  # Generate a random length between 10 and 30
+    if password_length_var.get() == 1:
+        password_length = rand.randint(10, 30)  # Generate a random length between 10 and 30
+    else:
+        password_length = 10
+    
     if memorable_var.get() == 1:  # Check if the "Memorable" toggle is on
         with open("common-7-letter-words.txt", "r") as file:
             words = file.read().splitlines()
@@ -56,7 +60,13 @@ button.place(x = 185, y = 120)
 memorable_var = tk.IntVar()
 memorable_checkbutton = tk.Checkbutton(root, text="Memorable", variable=memorable_var, font=button_font,
                                        fg='#000000', bg='white')
-memorable_checkbutton.place(x = 100, y = 220)
+memorable_checkbutton.place(x = 80, y = 220)
+
+# Create password "Length (10-30)" toggle box
+password_length_var = tk.IntVar()
+password_length_checkbutton = tk.Checkbutton(root, text="Length (10-30)", variable=password_length_var, font=button_font,
+                                       fg='#000000', bg='white')
+password_length_checkbutton.place(x = 220, y = 220)
 
 # Start the GUI main event loop to display the window and handle events
 root.mainloop()
