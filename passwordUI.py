@@ -1,14 +1,15 @@
 import tkinter as tk
 import random as rand
 import string as st
+from tkinter import PhotoImage
 
 # Created the main window and set its title to 'PassGen'
 root = tk.Tk()
 root.title('PASS GEN')
 
 # Set the dimensions (width/height) of the GUI window
-width = 600
-height = 550
+width = 550
+height = 350
 root.geometry(f"{width}x{height}")
 
 # Set the background color to black
@@ -18,15 +19,16 @@ root.configure(bg='black')
 custom_font = ("Super Brigade Chrome", 45)
 
 # Defined a button font
-button_font = ("Arial", 15)
+button_font = ("Impact", 18)
 
 # Create a label for the header with the text 'PassGen' and customize the font
 label = tk.Label(root, text='P a s s  G E N', font=custom_font, fg='#008000', bg='black')
-label.place(x=20 , y=20)
+label.pack(pady=20)
 
 # Create a text field to display the generated password
-text_field = tk.Text(root, height=1, width=30)
-text_field.place(x=185, y=170)
+text_field = tk.Text(root, height=1, width=30,font=("Arial", 16))
+text_field.place(x=140, y=170)
+text_field.configure(state="disabled")
 
 # Function to generate and display a random password
 def generate_password():
@@ -80,32 +82,34 @@ def generate_password():
         while len(password) < password_length:
             password += rand.choice(characters)
 
+    text_field.configure(state="normal")
     text_field.delete(1.0, tk.END)  # Clear any existing text in the text field
     text_field.insert(tk.END, password)
+    text_field.configure(state="disabled")
 
 # Create "Generate password" button
-button = tk.Button(root, text="Generate Password", font=button_font, fg='#000000', bg='white', command=generate_password)
-button.place(x=185, y=120)
+button = tk.Button(root, text="Generate Password", font=button_font, fg='#008000', bg='black', command=generate_password)
+button.place(x=190, y=120)
 
 # Create "Memorable" toggle button
 memorable_var = tk.IntVar()
-memorable_checkbutton = tk.Checkbutton(root, text="Memorable", variable=memorable_var, font=button_font, fg='#000000', bg='white')
-memorable_checkbutton.place(x=185, y=220)
+memorable_checkbutton = tk.Checkbutton(root, text="Memorable", variable=memorable_var, font=button_font, fg='#008000', bg='black')
+memorable_checkbutton.place(x=100 , y=220)
 
 # Create "Length" checkbox
 length_var = tk.IntVar()
-length_checkbox = tk.Checkbutton(root, text="Length", variable=length_var, font=button_font, fg='#000000', bg='white')
-length_checkbox.place(x=185, y=270)
+length_checkbox = tk.Checkbutton(root, text="Length", variable=length_var, font=button_font, fg='#008000', bg='black')
+length_checkbox.place(x=100, y=260)
 
 # Create "Special Characters" toggle button
 special_characters_var = tk.IntVar()
-special_characters_checkbutton = tk.Checkbutton(root, text="Special Characters", variable=special_characters_var, font=button_font, fg='#000000', bg='white')
-special_characters_checkbutton.place(x=185, y=320)
+special_characters_checkbutton = tk.Checkbutton(root, text="Special Characters", variable=special_characters_var, font=button_font, fg='#008000', bg='black')
+special_characters_checkbutton.place(x=300, y=220)
 
 # Create "Numbers" toggle button
 numbers_var = tk.IntVar()
-numbers_checkbutton = tk.Checkbutton(root, text="Numbers", variable=numbers_var, font=button_font, fg='#000000', bg='white')
-numbers_checkbutton.place(x=185, y=370)
+numbers_checkbutton = tk.Checkbutton(root, text="Numbers", variable=numbers_var, font=button_font, fg='#008000', bg='black')
+numbers_checkbutton.place(x=300, y=260)
 
 # Create the slider, hide it initially
 length_slider = tk.Scale(root, from_=10, to=30, orient='horizontal')
@@ -115,11 +119,25 @@ length_slider.place_forget()  # Initially hide the slider
 # Toggle slider visibility when "Length" checkbox is checked/unchecked
 def toggle_slider_visibility():
     if length_var.get() == 1:
-        length_slider.place(x=300, y=265)  # Show the slider
+        length_slider.place(x=185, y=255)  # Show the slider
     else:
         length_slider.place_forget()  # Hide the slider
 
 length_checkbox.config(command=toggle_slider_visibility)
+
+# Function to copy the text from the text field to the right of it
+def copy_text():
+    password = text_field.get("1.0", tk.END).strip()
+    root.clipboard_clear()
+    root.clipboard_append(password)
+    root.update()
+
+
+copy_icon = PhotoImage(file='Images/copy_icon.png')
+resized_icon = copy_icon.subsample(20, 21)
+copy_button = tk.Button(root, image=resized_icon, bd=0, bg='#008000', command=copy_text)
+copy_button.place(x=425, y=168)
+
 
 # Start the GUI main event loop to display the window and handle events
 root.mainloop()
