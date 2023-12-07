@@ -96,4 +96,6 @@ These are some of the tasks we'd like to implement and roll out in the future.
   - Introduce a "Password Portfolio" feature, allowing users to organize and manage multiple generated passwords for different accounts or purposes within the application.
 - Password Strength Meter:
   - Implement a visual strength meter that provides users with feedback on the strength of their generated password.
+- File Directory Improvements:
+  - Implement a system to correct the file directory of the files needed to run the memorable and copy-to-clipboard features.
 
