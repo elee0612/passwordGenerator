@@ -41,7 +41,7 @@ PassGen is a simple yet powerful password generator application created by Khali
 
 2. **Run the Application:**
    ```bash
-   python passgen.py
+   python passwordUI.py
    ```
    Note: Replace `python` with `python3` if using Python 3.x.
 
